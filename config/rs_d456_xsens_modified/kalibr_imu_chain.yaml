@@ -1,0 +1,51 @@
+%YAML:1.0
+
+imu0:
+  T_i_b:
+    - [1.0, 0.0, 0.0, 0.0]
+    - [0.0, 1.0, 0.0, 0.0]
+    - [0.0, 0.0, 1.0, 0.0]
+    - [0.0, 0.0, 0.0, 1.0]
+    # - [ -0.9999987, -0.0015927,  0.0000000, 0.0]
+    # - [0.0015927, -0.9999987,  0.0000000, 0.0]
+    # - [0.0000000,  0.0000000,  1.0000000, 1.5]
+    # - [0.0, 0.0, 0.0, 1.0]
+  accelerometer_noise_density:  0.0056104127 #0.001122082533258304   # [ m / s^2 / sqrt(Hz) ]   ( accel "white noise" )
+  accelerometer_random_walk: 0.0038466804024937063 #0.00038466804024937063    # [ m / s^3 / sqrt(Hz) ].  ( accel bias diffusion )
+  gyroscope_noise_density: 0.0006657848 #0.00013315696029857132   # [ rad / s / sqrt(Hz) ]   ( gyro "white noise" )
+  gyroscope_random_walk: 1.1721283308227374e-04  #1.1721283308227374e-05   # [ rad / s^2 / sqrt(Hz) ] ( gyro bias diffusion )
+  rostopic: /ML/Imu/Data
+  # time_offset: 0.00153
+  update_rate: 200.0
+  # three different modes supported:
+  # "calibrated" (same as "kalibr"), "kalibr", "rpng"
+  model: "kalibr"
+  # how to get from Kalibr imu.yaml result file:
+  #   - Tw is imu0:gyroscopes:M:
+  #   - R_IMUtoGYRO: is imu0:gyroscopes:C_gyro_i:
+  #   - Ta is imu0:accelerometers:M:
+  #   - R_IMUtoACC not used by Kalibr
+  #   - Tg is imu0:gyroscopes:A:
+  Tw:
+    - [ 1.54352,-0.00000,-0.00000 ]
+    - [ 0.01607,1.08703,0.00000 ]
+    - [ -0.15854,-0.02303,1.01988 ]
+
+  R_IMUtoGYRO:
+    - [ 0.99818,-0.00133,0.06036 ]
+    - [ 0.00044,0.99957,0.02927 ]
+    - [ 0.06038,-0.02924,0.99775 ]
+
+  Ta:
+    - [ 0.99818,-0.00133,0.06036 ]
+    - [ 0.00044,0.99957,0.02927 ]
+    - [ 0.06038,-0.02924,0.99775 ]
+
+  R_IMUtoACC:
+    - [ 1.0, 0.0, 0.0 ]
+    - [ 0.0, 1.0, 0.0 ]
+    - [ 0.0, 0.0, 1.0 ]
+  Tg:
+    - [ 0.012926,0.007412,-0.001116 ]
+    - [ 0.017980,0.003763,0.003879 ]
+    - [ 0.002366,-0.002010,-0.000002 ]
